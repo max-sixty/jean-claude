@@ -494,6 +494,11 @@ def list_events(
     help="IANA timezone for the event (e.g., America/Denver). Defaults to local timezone.",
 )
 @click.option(
+    "--notify/--no-notify",
+    default=True,
+    help="Send invitation emails to attendees (default: notify)",
+)
+@click.option(
     "--calendar",
     default="primary",
     help="Calendar ID, email, or name (default: primary)",
@@ -508,6 +513,7 @@ def create(
     description: str,
     attendees: str,
     tz: str,
+    notify: bool,
     calendar: str,
 ):
     """Create a calendar event.
@@ -553,7 +559,11 @@ def create(
     result = (
         get_calendar()
         .events()
-        .insert(calendarId=calendar_id, body=event_body)
+        .insert(
+            calendarId=calendar_id,
+            body=event_body,
+            sendUpdates="all" if notify else "none",
+        )
         .execute()
     )
     logger.info("Event created", event_id=result["id"])
