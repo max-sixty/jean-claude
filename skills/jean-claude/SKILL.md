@@ -1574,10 +1574,13 @@ If there's a conflict the user may not be aware of, confirm before creating:
    email or ask. Never invent addresses.
 
 3. **Verify after creating.** Run `jean-claude gcal list` for that date to confirm. If
-   wrong, delete and recreate before confirming to the user.
+   wrong, correct it with `jean-claude gcal update` to match what the user approved.
+   Deleting and recreating would email attendees a cancellation and a second invitation.
 
-4. **Show invite and get confirmation.** Before `jean-claude gcal create`, show
-   the full invite and ask for approval — just like messages:
+4. **Show invite and get confirmation.** `gcal create`, `gcal update` and
+   `gcal delete` email the event's attendees as soon as they run. Before any of them,
+   show the user what will change and who will be emailed, and ask for approval — just
+   like messages:
 
    > **Calendar invite to create:**
    > - **Title:** 1:1: Max & Alice
@@ -1586,9 +1589,10 @@ If there's a conflict the user may not be aware of, confirm before creating:
    > - **Location:** Zoom (link in description)
    > - **Description:** Weekly sync
    >
-   > Create this invite?
+   > Create this and email Alice the invitation?
 
-   Include location and description if set. Wait for "yes" before creating.
+   Include location and description if set. Wait for "yes" before running it. For a
+   change attendees don't need an email about, such as a fixed typo, pass `--no-notify`.
 
 5. **Confirm ambiguous locations.** "SVB" could mean West Hollywood or Santa
    Monica — ask which one.
