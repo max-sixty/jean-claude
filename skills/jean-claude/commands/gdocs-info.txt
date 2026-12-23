@@ -1,8 +1,0 @@
-Usage: jean-claude gdocs info [OPTIONS] DOCUMENT_ID
-
-  Get document metadata. Returns JSON.
-
-  DOCUMENT_ID: The document ID (from the URL)
-
-Options:
-  --help  Show this message and exit.

@@ -1,6 +1,0 @@
-Usage: jean-claude gmail trash [OPTIONS] THREAD_IDS...
-
-  Move threads to trash (all messages in thread).
-
-Options:
-  --help  Show this message and exit.

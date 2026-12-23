@@ -123,16 +123,8 @@ freely. Anything that sends, creates, or modifies requires explicit approval.
 
 ## Updating the Skill
 
-When modifying CLI commands or adding features:
-
-1. Update code in `jean_claude/`
-2. Update `skills/jean-claude/SKILL.md` to match
-3. Regenerate command reference: `uv run python scripts/generate-command-reference.py`
-
-The skill contains hand-written context (safety rules, workflows, setup) plus
-auto-generated command reference. The script creates files in
-`skills/jean-claude/commands/` with hyphenated names mirroring the command
-structure (`gmail-draft.txt` for `gmail draft`, etc.).
+When modifying CLI commands or adding features, update
+`skills/jean-claude/SKILL.md` to match the code in `jean_claude/`.
 
 **Plugin cache vs repo:** For quick testing, you can edit files directly in
 `~/.claude/plugins/cache/jean-claude/...` — changes take effect immediately.

@@ -1,6 +1,0 @@
-Usage: jean-claude gmail mark-read [OPTIONS] THREAD_IDS...
-
-  Mark threads as read (all messages in thread).
-
-Options:
-  --help  Show this message and exit.
