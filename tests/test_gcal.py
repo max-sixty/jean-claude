@@ -359,6 +359,39 @@ class TestEventConflicts:
         assert _events_overlap(event1, event2) is False
 
 
+class TestCreateNotifies:
+    """`gcal create` emails its attendees unless told not to."""
+
+    @pytest.mark.parametrize(
+        ("flags", "send_updates"), [([], "all"), (["--no-notify"], "none")]
+    )
+    def test_send_updates(self, flags, send_updates):
+        service = MagicMock()
+        service.events().insert().execute.return_value = {"id": "evt123"}
+
+        with (
+            patch("jean_claude.gcal.get_calendar", return_value=service),
+            patch("jean_claude.gcal.resolve_calendar_id", return_value="primary"),
+        ):
+            result = CliRunner().invoke(
+                cli,
+                [
+                    "create",
+                    "Dinner",
+                    "--start",
+                    "2024-01-20T19:00:00",
+                    "--attendees",
+                    "alice@example.com",
+                    *flags,
+                ],
+            )
+
+        assert result.exit_code == 0, result.output
+        sent = service.events().insert.call_args.kwargs
+        assert sent["body"]["attendees"] == [{"email": "alice@example.com"}]
+        assert sent["sendUpdates"] == send_updates
+
+
 class TestUpdateDurationPreservation:
     """Tests for update command preserving event duration."""
 
